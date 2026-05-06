@@ -244,6 +244,40 @@
     display: none;
   }
   .no-data-notice.visible { display: block; }
+
+  .type-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 22px;
+    flex-wrap: wrap;
+  }
+  .type-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .type-Normal   { background: #d0ce9e; color: #6D6D4E; }
+  .type-Fire     { background: #f7b27a; color: #9C531F; }
+  .type-Water    { background: #a0b8f8; color: #445E9C; }
+  .type-Grass    { background: #aee080; color: #4E8234; }
+  .type-Electric { background: #fae878; color: #A1871F; }
+  .type-Ice      { background: #c4eaea; color: #638D8D; }
+  .type-Fighting { background: #d87870; color: #7D1F1A; }
+  .type-Poison   { background: #cc90cc; color: #682A68; }
+  .type-Ground   { background: #eed898; color: #927D44; }
+  .type-Flying   { background: #ccc0f8; color: #6D5E9C; }
+  .type-Psychic  { background: #faa0b8; color: #A13959; }
+  .type-Bug      { background: #ccd048; color: #6D7815; }
+  .type-Rock     { background: #d4c870; color: #786824; }
+  .type-Ghost    { background: #a890c8; color: #493963; }
+  .type-Dragon   { background: #a070fc; color: #4924A1; }
+  .type-Dark     { background: #a89080; color: #49392F; }
+  .type-Steel    { background: #d4d4e4; color: #787887; }
 </style>
 </head>
 <body>
@@ -296,6 +330,7 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
         <option value="" disabled selected>Attacking Pokemon</option>
       </select>
     </div>
+    <div class="type-row" id="atkTypeRow"></div>
     <div class="ability-row" id="atkAbilityRow">
       <span class="label">Ability:</span>
       <span style="font-size:11px;color:#778;">Select a Pokémon first</span>
@@ -359,6 +394,7 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
         <option value="" disabled selected>Defending Pokemon</option>
       </select>
     </div>
+    <div class="type-row" id="defTypeRow"></div>
     <div class="ability-row" id="defAbilityRow">
       <span class="label">Ability:</span>
       <span style="font-size:11px;color:#778;">Select a Pokémon first</span>
@@ -623,6 +659,18 @@ function updateMoveDetails(side, slotNum, moveKey) {
 }
 
 // ── Update stats display ──────────────────────────────────────
+function renderTypes(side, pokemonId) {
+  const row = document.getElementById(`${side}TypeRow`);
+  row.innerHTML = '';
+  if (!pokemonId || !POKEMON_DATA || !POKEMON_DATA[pokemonId]) return;
+  POKEMON_DATA[pokemonId].types.forEach(type => {
+    const badge = document.createElement('span');
+    badge.className = `type-badge type-${type}`;
+    badge.textContent = type;
+    row.appendChild(badge);
+  });
+}
+
 function updateStats(prefix, pokemonId) {
   const keys = ['hp','atk','def','spatk','spdef','speed'];
   if (!pokemonId || !POKEMON_DATA || !POKEMON_DATA[pokemonId]) {
@@ -669,6 +717,8 @@ function applyState(s) {
     }
     updateStats('atk', state.atkPokemon);
     updateStats('def', state.defPokemon);
+    renderTypes('atk', state.atkPokemon);
+    renderTypes('def', state.defPokemon);
   }
   // Restore ability active state
   document.querySelectorAll('.ability-btn').forEach(btn => {
@@ -721,6 +771,7 @@ function updateChangedIndicator() {
     if (POKEMON_DATA && POKEMON_DATA[this.value]) {
       renderAbilities(`${side}AbilityRow`, side, POKEMON_DATA[this.value].abilities);
       updateStats(side, this.value);
+      renderTypes(side, this.value);
       renderMoves(side, this.value);
     }
     updateStepIndicator();
@@ -769,6 +820,7 @@ document.getElementById('resetBtn').addEventListener('click', () => {
       document.getElementById(`${side}MoveClass${n}`).textContent = '—';
     });
     updateStats(side, null);
+    renderTypes(side, null);
   });
   state = { ...DEFAULT_STATE };
   updateToolbar();
