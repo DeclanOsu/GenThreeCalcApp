@@ -109,7 +109,7 @@
     border-radius: 4px;
     padding: 16px;
     display: grid;
-    grid-template-columns: 1fr 40px 1fr;
+    grid-template-columns: 1fr 160px 1fr;
     gap: 16px;
     min-height: 520px;
   }
@@ -278,7 +278,131 @@
   .type-Dragon   { background: #a070fc; color: #4924A1; }
   .type-Dark     { background: #a89080; color: #49392F; }
   .type-Steel    { background: #d4d4e4; color: #787887; }
+
+  /* ── IV / EV styles ─────────────────────────── */
+  .ivev-section { margin-top: 5px; }
+  .ivev-toggle-btn {
+    width: 100%; background: #b8c8dc; border: 1px solid #6070a0; border-radius: 2px;
+    padding: 2px 8px; font-size: 10px; cursor: pointer; color: #223; text-align: left;
+  }
+  .ivev-toggle-btn:hover { background: #a8b8cc; }
+  .ivev-panel {
+    background: #d0d8e8; border: 1px solid #7080a0; border-radius: 2px;
+    padding: 5px 4px; margin-top: 2px;
+  }
+  .ivev-total { font-size: 10px; color: #556; margin-bottom: 4px; }
+  .ivev-row { display: flex; align-items: center; gap: 3px; margin-bottom: 3px; }
+  .ivev-stat { font-size: 10px; font-weight: 600; color: #334; width: 34px; flex-shrink: 0; }
+  .ivev-group { display: flex; align-items: center; gap: 2px; }
+  .ivev-lbl { font-size: 9px; color: #778; width: 14px; flex-shrink: 0; }
+  .iv-slider, .ev-slider {
+    -webkit-appearance: none; height: 4px; border-radius: 2px; outline: none; cursor: pointer; flex-shrink: 0;
+  }
+  .iv-slider { background: #7090c0; width: 42px; }
+  .ev-slider { background: #60a060; width: 54px; }
+  .iv-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 9px; background: #3060a0; border-radius: 50%; cursor: pointer; }
+  .ev-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 9px; background: #307030; border-radius: 50%; cursor: pointer; }
+  .ivev-num { font-size: 9px; color: #334; width: 18px; text-align: right; flex-shrink: 0; }
+  .ivev-eff { font-size: 10px; color: #112; font-weight: 600; min-width: 26px; text-align: right; margin-left: 2px; }
+
+  /* ── New integration styles ─────────────────── */
+  .pokemon-image-container {
+    width: 220px; min-height: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 2px;
+  }
+  .pokemon-sprite { max-height: 80px; max-width: 96px; image-rendering: pixelated; object-fit: contain; border: 1px solid #8090b0; border-radius: 2px; }
+  .sprite-placeholder { font-size: 10px; color: #778; font-style: italic; }
+  .item-row { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-top: 2px; }
+  .item-select { background: #a8c8e8; border: 1px solid #4060a0; border-radius: 2px; padding: 2px 4px; font-size: 10px; color: #1a2a5a; cursor: pointer; outline: none; max-width: 185px; }
+  .stage-section { margin-top: 3px; padding: 2px 0; }
+  .stage-title { font-size: 9px; color: #556; font-weight: 600; margin-bottom: 2px; }
+  .stage-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .stage-group { display: flex; align-items: center; gap: 2px; }
+  .stage-lbl { font-size: 9px; color: #556; min-width: 22px; }
+  .stage-input { width: 34px; font-size: 9px; padding: 1px 2px; text-align: center; background: #b8c8e0; border: 1px solid #6070a0; border-radius: 2px; outline: none; color: #112; }
+  .stage-input:focus { border-color: #3050c0; background: #d0e0f8; }
+  .stage-sel { font-size: 9px; padding: 0 1px; background: #b8c8e0; border: 1px solid #6070a0; border-radius: 2px; outline: none; color: #112; cursor: pointer; width: 40px; }
+  .stats-table th:last-child, .stats-table td:last-child { text-align: center; }
+  .crit-label { display: flex; align-items: center; gap: 4px; font-size: 11px; color: #1a2a5a; cursor: pointer; margin: 3px 0; }
+  .deoxys-form-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 10px; color: #334; }
+  .nature-row { display: flex; align-items: center; gap: 6px; min-height: 26px; flex-wrap: wrap; }
+  .nature-select {
+    background: #a8c8e8; border: 1px solid #4060a0; border-radius: 2px;
+    padding: 2px 4px; font-size: 11px; color: #1a2a5a; cursor: pointer; outline: none; width: 145px;
+  }
+  .nature-mod-text { font-size: 10px; color: #556; }
+  .nature-boost { color: #2060a0; font-weight: 700; }
+  .nature-drop  { color: #a03030; font-weight: 700; }
+  .status-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-height: 24px; }
+  .status-btn {
+    background: #e0e4ec; border: 1px solid #9090a8; border-radius: 3px;
+    padding: 1px 7px; font-size: 10px; cursor: pointer; color: #334; font-weight: 600;
+  }
+  .status-btn:hover { background: #d0d4dc; }
+  .status-btn.brn.active { background: #e06030; border-color: #a03010; color: #fff; }
+  .status-btn.par.active { background: #d8c020; border-color: #907800; color: #333; }
+  .status-btn.psn.active { background: #9050b0; border-color: #602080; color: #fff; }
+  .hp-pct-input {
+    background: #a8c8e8; border: 1px solid #4060a0; border-radius: 2px;
+    padding: 1px 3px; font-size: 10px; color: #1a2a5a; width: 38px; outline: none; text-align: center;
+  }
+  .flash-fire-btn {
+    background: #e8d0a0; border: 1px solid #b08030; border-radius: 3px;
+    padding: 1px 6px; font-size: 10px; cursor: pointer; color: #5a3000;
+  }
+  .flash-fire-btn.active { background: #e05020; border-color: #a02000; color: #fff; }
+
+  /* Center calc panel */
+  .center-panel {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-start; gap: 8px; padding-top: 2px; min-width: 130px;
+  }
+  .cp-section { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .cp-label { font-size: 10px; color: #556; text-align: center; }
+  .weather-select {
+    background: #a8c8e8; border: 1px solid #4060a0; border-radius: 2px;
+    padding: 2px 4px; font-size: 11px; color: #1a2a5a; cursor: pointer; outline: none; width: 110px;
+  }
+  .level-input {
+    background: #a8c8e8; border: 1px solid #4060a0; border-radius: 2px;
+    padding: 2px 4px; font-size: 11px; color: #1a2a5a; width: 52px; outline: none; text-align: center;
+  }
+  .calc-btn {
+    background: #3060b0; border: 2px solid #1040a0; border-radius: 3px;
+    padding: 6px 0; font-size: 12px; font-weight: 700; cursor: pointer;
+    color: #fff; width: 110px; transition: background 0.1s; letter-spacing: 0.3px;
+  }
+  .calc-btn:hover:not(:disabled) { background: #2050a0; }
+  .calc-btn:disabled { opacity: 0.5; cursor: default; }
+  .calc-results {
+    background: #d0d8e8; border: 2px solid #5070a0; border-radius: 3px;
+    padding: 6px 7px; font-size: 10px; width: 120px;
+  }
+  .result-title { font-size: 10px; font-weight: 700; color: #223; margin-bottom: 4px; }
+  .result-placeholder { font-size: 10px; color: #778; font-style: italic; }
+  .result-move-block { margin-bottom: 5px; padding: 4px 5px; background: #c8d0e0; border-radius: 2px; }
+  .result-move-name { font-size: 10px; font-weight: 700; color: #112; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .result-line { font-size: 10px; color: #334; }
+  .result-immune { color: #b02020; font-style: italic; }
+  .result-se { color: #205000; font-weight: 700; }
+  .result-nve { color: #a04010; }
+  .dmg-bar-wrap { background: #b8c4d8; border-radius: 2px; height: 5px; margin-top: 2px; }
+  .dmg-bar { height: 5px; border-radius: 2px; background: #3060b0; min-width: 2px; transition: width 0.2s; }
+  .dmg-bar.ko  { background: #c02020; }
+  .dmg-bar.high { background: #c07010; }
+  .result-error { color: #b02020; font-size: 10px; font-style: italic; }
+
+  .theme-btn {
+    background: #7040a8;
+    border: 2px solid #4a2070;
+    color: #fff;
+  }
+  .theme-btn:hover:not(:disabled) { background: #5a2e8a; }
+  .theme-btn.active { background: #3a1460; border-color: #200a40; }
+  .theme-btn:disabled { opacity: 0.4; cursor: default; }
 </style>
+<style id="pokemonTheme"></style>
 </head>
 <body>
 
@@ -310,6 +434,7 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
   <button class="toolbar-btn" id="undoBtn" disabled>↩ Undo</button>
   <button class="toolbar-btn" id="redoBtn" disabled>↪ Redo</button>
   <button class="toolbar-btn reset" id="resetBtn">⟳ Reset to Default</button>
+  <button class="toolbar-btn theme-btn" id="themeBtn" title="Extract attacker's colors and theme the site">🎨 Theme</button>
   <span class="toolbar-label">Undo/Redo tracks Pokémon, ability, and move changes.</span>
   <span class="changed-indicator" id="changedIndicator">⚠ Unsaved changes since last snapshot</span>
 </div>
@@ -321,26 +446,46 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
   <span class="snapshot-summary" id="snapshotSummary">No snapshot saved yet. Make selections, then save a snapshot to compare against a different build.</span>
 </div>
 
+<datalist id="pokemonDatalist"></datalist>
 <div class="outer">
 
   <!-- Attacking Pokemon -->
   <div class="panel">
+    <div class="pokemon-image-container">
+      <span class="sprite-placeholder" id="atkSpritePlaceholder">Select a Pokémon</span>
+      <img class="pokemon-sprite" id="atkSprite" style="display:none;" alt="Attacker">
+    </div>
     <div>
-      <select class="pokemon-select" id="atkPokemon" data-key="atkPokemon">
-        <option value="" disabled selected>Attacking Pokemon</option>
-      </select>
+      <input type="text" class="pokemon-select" id="atkPokemon" list="pokemonDatalist"
+             placeholder="Search Pokémon…" autocomplete="off" style="width:214px;">
     </div>
     <div class="type-row" id="atkTypeRow"></div>
     <div class="ability-row" id="atkAbilityRow">
       <span class="label">Ability:</span>
       <span style="font-size:11px;color:#778;">Select a Pokémon first</span>
     </div>
+    <div class="nature-row">
+      <span class="label" style="font-size:11px;">Nature:</span>
+      <select class="nature-select" id="atkNatureSelect" data-key="atkNature">
+        <option value="">— None —</option>
+      </select>
+      <span class="nature-mod-text" id="atkNatureMod"></span>
+    </div>
+    <div class="status-row">
+      <span style="font-size:10px;color:#556;">Status:</span>
+      <button class="status-btn brn" id="atkBrn" data-side="atk" data-status="brn">BRN</button>
+      <button class="status-btn par" id="atkPar" data-side="atk" data-status="par">PAR</button>
+      <button class="status-btn psn" id="atkPsn" data-side="atk" data-status="psn">PSN</button>
+      <span style="font-size:10px;color:#556;margin-left:4px;">HP%:</span>
+      <input class="hp-pct-input" type="number" min="1" max="100" value="100" id="atkHpPct">
+    </div>
+    <div class="item-row" id="atkItemRow"></div>
     <div class="stats-box">
       <div class="stats-title">
         Stats:
         <button class="info-toggle" id="atkInfoToggle">+ More Info</button>
       </div>
-      <table class="stats-table">
+      <table class="stats-table" id="atkStatsTable">
         <thead><tr><th></th><th>Base:</th></tr></thead>
         <tbody>
           <tr><td>HP</td><td id="atk-hp">—</td></tr>
@@ -357,7 +502,9 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
           <tr class="stat-extra" id="atk-speed-extra"><td colspan="2">Speed determines which Pokémon attacks first.</td></tr>
         </tbody>
       </table>
+      <div class="stage-section" id="atkStageSection"></div>
     </div>
+    <div class="ivev-section" id="atkIvevSection"></div>
     <div class="moves-box">
       <div class="moves-title">Moves:</div>
       <table class="moves-table" id="atkMovesTable">
@@ -384,27 +531,68 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
     </div>
   </div>
 
-  <!-- Center spacer -->
-  <div class="center-panel"></div>
+  <!-- Center calc panel -->
+  <div class="center-panel">
+    <div class="cp-section">
+      <div class="cp-label">Weather</div>
+      <select class="weather-select" id="weatherSelect">
+        <option value="none">None</option>
+        <option value="sun">☀ Sun</option>
+        <option value="rain">🌧 Rain</option>
+        <option value="sand">🌪 Sand</option>
+        <option value="hail">❄ Hail</option>
+      </select>
+    </div>
+    <div class="cp-section">
+      <div class="cp-label">Level</div>
+      <input class="level-input" type="number" min="1" max="100" value="100" id="levelInput">
+    </div>
+    <label class="crit-label">
+      <input type="checkbox" id="critHitCheck">
+      Critical Hit (×2)
+    </label>
+    <button class="calc-btn" id="calcBtn">Calculate</button>
+    <div class="calc-results">
+      <div class="result-title">Results</div>
+      <div id="resultContent" class="result-placeholder">Select Pokémon and moves, then click Calculate.</div>
+    </div>
+  </div>
 
   <!-- Defending Pokemon -->
   <div class="panel">
+    <div class="pokemon-image-container">
+      <span class="sprite-placeholder" id="defSpritePlaceholder">Select a Pokémon</span>
+      <img class="pokemon-sprite" id="defSprite" style="display:none;" alt="Defender">
+    </div>
     <div>
-      <select class="pokemon-select" id="defPokemon" data-key="defPokemon">
-        <option value="" disabled selected>Defending Pokemon</option>
-      </select>
+      <input type="text" class="pokemon-select" id="defPokemon" list="pokemonDatalist"
+             placeholder="Search Pokémon…" autocomplete="off" style="width:214px;">
     </div>
     <div class="type-row" id="defTypeRow"></div>
     <div class="ability-row" id="defAbilityRow">
       <span class="label">Ability:</span>
       <span style="font-size:11px;color:#778;">Select a Pokémon first</span>
     </div>
+    <div class="nature-row">
+      <span class="label" style="font-size:11px;">Nature:</span>
+      <select class="nature-select" id="defNatureSelect" data-key="defNature">
+        <option value="">— None —</option>
+      </select>
+      <span class="nature-mod-text" id="defNatureMod"></span>
+    </div>
+    <div class="status-row">
+      <span style="font-size:10px;color:#556;">Status:</span>
+      <button class="status-btn brn" id="defBrn" data-side="def" data-status="brn">BRN</button>
+      <button class="status-btn par" id="defPar" data-side="def" data-status="par">PAR</button>
+      <button class="status-btn psn" id="defPsn" data-side="def" data-status="psn">PSN</button>
+    </div>
+    <div class="item-row" id="defItemRow"></div>
     <div class="stats-box">
       <div class="stats-title">
         Stats:
         <button class="info-toggle" id="defInfoToggle">+ More Info</button>
       </div>
-      <table class="stats-table">
+      <table class="stats-table" id="defStatsTable">
         <thead><tr><th></th><th>Base:</th></tr></thead>
         <tbody>
           <tr><td>HP</td><td id="def-hp">—</td></tr>
@@ -421,7 +609,9 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
           <tr class="stat-extra" id="def-speed-extra"><td colspan="2">Speed determines which Pokémon attacks first.</td></tr>
         </tbody>
       </table>
+      <div class="stage-section" id="defStageSection"></div>
     </div>
+    <div class="ivev-section" id="defIvevSection"></div>
     <div class="moves-box">
       <div class="moves-title">Moves:</div>
       <table class="moves-table" id="defMovesTable">
@@ -464,17 +654,24 @@ const LEARNSET_DATA = {"1":[{"move":"swords-dance","method":"tutor","level":0},{
   }
 })();
 
-// ── Populate Pokémon dropdowns ────────────────────────────────
+// ── Pokémon search helpers ─────────────────────────────────────
+let pokemonSearchToId = {};
+function formatPokemonDisplay(pokId) {
+  if (!pokId || !POKEMON_DATA || !POKEMON_DATA[pokId]) return '';
+  const p = POKEMON_DATA[pokId];
+  return '#' + String(p.id).padStart(3, '0') + ' ' + p.name;
+}
+
+// ── Populate Pokémon datalist ─────────────────────────────────
 if (POKEMON_DATA) {
   const sorted = Object.values(POKEMON_DATA).sort((a, b) => a.id - b.id);
-  ['atkPokemon', 'defPokemon'].forEach(id => {
-    const sel = document.getElementById(id);
-    sorted.forEach(p => {
-      const opt = document.createElement('option');
-      opt.value = p.id;
-      opt.textContent = '#' + String(p.id).padStart(3, '0') + ' ' + p.name;
-      sel.appendChild(opt);
-    });
+  const dl = document.getElementById('pokemonDatalist');
+  sorted.forEach(p => {
+    const display = '#' + String(p.id).padStart(3, '0') + ' ' + p.name;
+    pokemonSearchToId[display] = String(p.id);
+    const opt = document.createElement('option');
+    opt.value = display;
+    dl.appendChild(opt);
   });
 }
 
@@ -486,8 +683,8 @@ const ABILITY_INFO = {
   'Blaze':         { benefit: 'Boosts Fire moves by 50% when HP is at 1/3 or below.', cost: 'Requires near-fainting HP to activate — no benefit at full health.' },
   'Chlorophyll':   { benefit: 'Doubles Speed in harsh sunlight', cost: 'Useless outside of sun — requires weather support.' },
   'Clear Body':    { benefit: 'Prevents opponents from lowering any of this Pokémon\'s stats.', cost: 'Does not prevent self-inflicted stat drops (e.g. from Superpower).' },
-  'Cloud Nine':    { benefit: 'Suppresses all weather effects while in battle, including Sand Stream and Drizzle damage.', cost: 'Does not prevent weather from being set — only suppresses its effects.' },
-  'Color Change':  { benefit: 'Changes type to match the last move that hit it, potentially gaining resistance to follow-up hits.', cost: 'Unpredictable and hard to control — can create new weaknesses.' },
+  'Cloud Nine':    { benefit: 'Suppresses all weather effects while in battle, including Sand Stream and Drizzle damage.', cost: 'Does not prevent weather from being set, only suppresses its effects.' },
+  'Color Change':  { benefit: 'Changes type to match the last move that hit it, potentially gaining resistance to follow-up hits.', cost: 'Unpredictable and hard to control, can create new weaknesses.' },
   'Compound Eyes': { benefit: 'Raises the accuracy of all moves by 30%, making unreliable moves much more viable.', cost: 'No major drawback.' },
   'Cute Charm':    { benefit: '30% chance to infatuate an opponent on contact, halving their attack frequency.', cost: 'Only works against opposite-gender Pokémon; genderless Pokémon are immune.' },
   'Damp':          { benefit: 'Prevents Explosion and Self-Destruct from being used at all.', cost: 'Very situational — only relevant against specific moves.' },
@@ -512,7 +709,7 @@ const ABILITY_INFO = {
   'Lightning Rod': { benefit: 'Draws all Electric moves to this Pokémon and grants full immunity to them.', cost: 'No major drawback' },
   'Limber':        { benefit: 'Prevents paralysis entirely.', cost: 'No major drawback.' },
   'Liquid Ooze':   { benefit: 'Deals damage to opponents that use draining moves (Leech Life, Mega Drain, etc.) instead of healing them.', cost: 'No benefit unless the opponent uses a draining move.' },
-  'Magma Armor':   { benefit: 'Prevents freezing entirely.', cost: 'Freeze is rare in practice — situational protection.' },
+  'Magma Armor':   { benefit: 'Prevents freezing entirely.', cost: 'No major drawbacks' },
   'Magnet Pull':   { benefit: 'Traps Steel-type opponents, preventing them from switching out or fleeing.', cost: 'Only works on Steel-types — no effect against other types.' },
   'Marvel Scale':  { benefit: 'Raises Defense by 50% when afflicted with a status condition', cost: 'Requires a status condition to activate.' },
   'Minus':         { benefit: 'Raises Sp. Atk by 50% when a teammate with Plus or Minus is on the field.', cost: 'Only functions in double battles with the correct partner — useless in singles.' },
@@ -533,10 +730,10 @@ const ABILITY_INFO = {
   'Sand Veil':     { benefit: 'Raises evasion by 20% in sandstorm and grants immunity to sandstorm chip damage.', cost: 'Requires sandstorm support — no benefit in other conditions.' },
   'Serene Grace':  { benefit: 'Doubles the chance of secondary effects on all moves (e.g. flinch, burn, freeze, stat drops).', cost: 'No major drawbacks' },
   'Shadow Tag':    { benefit: 'Traps all opponents, preventing switching or fleeing.', cost: 'No major drawbacks' },
-  'Shed Skin':     { benefit: '33% chance at the end of each turn to cure any status condition automatically.', cost: 'Chance-based — not guaranteed to cure when needed.' },
+  'Shed Skin':     { benefit: '33% chance at the end of each turn to cure any status condition automatically.', cost: 'Chance-based' },
   'Shell Armor':   { benefit: 'Prevents critical hits entirely.', cost: 'No major drawback.' },
   'Shield Dust':   { benefit: 'Blocks all secondary effects of moves that hit this Pokémon (flinch, burn, freeze, paralysis, etc.).', cost: 'No major drawback.' },
-  'Soundproof':    { benefit: 'Grants immunity to all sound-based moves, including Perish Song and Roar.', cost: 'Situational — only relevant against sound-based moves.' },
+  'Soundproof':    { benefit: 'Grants immunity to all sound-based moves, including Perish Song and Roar.', cost: 'No major drawbacks' },
   'Speed Boost':   { benefit: 'Raises Speed by one stage at the end of every turn — becomes extremely difficult to outspeed over time.', cost: 'Takes time to ramp up; vulnerable to priority' },
   'Static':        { benefit: '30% chance to paralyze opponents that make contact, cutting their Speed by 75%.', cost: 'Only activates on contact moves.' },
   'Stench':        { benefit: '10% chance to flinch opponents on each hit.', cost: 'Requires moving first' },
@@ -671,14 +868,31 @@ function renderTypes(side, pokemonId) {
   });
 }
 
-function updateStats(prefix, pokemonId) {
+// ── Deoxys form data ──────────────────────────────────────────
+const DEOXYS_FORMS = {
+  normal:  { hp:50, atk:150, def:50,  spatk:150, spdef:50,  speed:150 },
+  attack:  { hp:50, atk:180, def:20,  spatk:180, spdef:20,  speed:150 },
+  defense: { hp:50, atk:70,  def:160, spatk:70,  spdef:160, speed:90  },
+  speed:   { hp:50, atk:95,  def:90,  spatk:95,  spdef:90,  speed:180 },
+};
+function isDeoxys(pokId) {
+  return !!(pokId && POKEMON_DATA && POKEMON_DATA[pokId] &&
+            POKEMON_DATA[pokId].name.toLowerCase().includes('deoxys'));
+}
+function getBaseStats(pokId, side) {
+  if (!pokId || !POKEMON_DATA || !POKEMON_DATA[pokId]) return null;
+  if (isDeoxys(pokId)) return DEOXYS_FORMS[state[`${side}DeoxysForm`] || 'normal'] || POKEMON_DATA[pokId].stats;
+  return POKEMON_DATA[pokId].stats;
+}
+
+function updateStats(prefix, pokemonId, statsOverride) {
   const keys = ['hp','atk','def','spatk','spdef','speed'];
   if (!pokemonId || !POKEMON_DATA || !POKEMON_DATA[pokemonId]) {
     keys.forEach(s => document.getElementById(`${prefix}-${s}`).textContent = '—');
     return;
   }
-  const p = POKEMON_DATA[pokemonId];
-  keys.forEach(s => document.getElementById(`${prefix}-${s}`).textContent = p.stats[s]);
+  const stats = statsOverride || (isDeoxys(pokemonId) ? getBaseStats(pokemonId, prefix) : POKEMON_DATA[pokemonId].stats);
+  keys.forEach(s => document.getElementById(`${prefix}-${s}`).textContent = stats[s]);
 }
 
 // ── State ─────────────────────────────────────────────────────
@@ -686,7 +900,26 @@ const DEFAULT_STATE = {
   atkPokemon: '', defPokemon: '',
   atkAbility: '', defAbility: '',
   atkMove1: '', atkMove2: '', atkMove3: '', atkMove4: '',
-  defMove1: '', defMove2: '', defMove3: '', defMove4: ''
+  defMove1: '', defMove2: '', defMove3: '', defMove4: '',
+  atkNature: '', defNature: '',
+  atkStatus: '', defStatus: '',
+  atkHpPct: 100,
+  atkFlashFire: false,
+  // IVs (0–31, default 31)
+  atkIvHp:31, atkIvAtk:31, atkIvDef:31, atkIvSpatk:31, atkIvSpdef:31, atkIvSpeed:31,
+  defIvHp:31, defIvAtk:31, defIvDef:31, defIvSpatk:31, defIvSpdef:31, defIvSpeed:31,
+  // EVs (0–252, default 0, total ≤ 510)
+  atkEvHp:0, atkEvAtk:0, atkEvDef:0, atkEvSpatk:0, atkEvSpdef:0, atkEvSpeed:0,
+  defEvHp:0, defEvAtk:0, defEvDef:0, defEvSpatk:0, defEvSpdef:0, defEvSpeed:0,
+  // Stat stages (-6 to +6, default 0)
+  atkStageAtk:0, atkStageDef:0, atkStageSpatk:0, atkStageSpdef:0, atkStageSpeed:0,
+  defStageAtk:0, defStageDef:0, defStageSpatk:0, defStageSpdef:0, defStageSpeed:0,
+  // Held items
+  atkItem:'', defItem:'',
+  // Deoxys form
+  atkDeoxysForm:'normal', defDeoxysForm:'normal',
+  // Critical hit toggle
+  critHit: false,
 };
 let state = { ...DEFAULT_STATE };
 let undoStack = [], redoStack = [], snapshot = null;
@@ -702,9 +935,9 @@ function applyState(s) {
   ['atk','def'].forEach(side => {
     [1,2,3,4].forEach(n => { savedMoves[`${side}Move${n}`] = s[`${side}Move${n}`] || ''; });
   });
-  // Pokemon selects
-  document.getElementById('atkPokemon').value = state.atkPokemon || '';
-  document.getElementById('defPokemon').value = state.defPokemon || '';
+  // Pokemon inputs (datalist-backed text inputs)
+  document.getElementById('atkPokemon').value = formatPokemonDisplay(state.atkPokemon);
+  document.getElementById('defPokemon').value = formatPokemonDisplay(state.defPokemon);
   // Re-render abilities and moves for both sides
   if (POKEMON_DATA) {
     if (state.atkPokemon && POKEMON_DATA[state.atkPokemon]) {
@@ -719,6 +952,11 @@ function applyState(s) {
     updateStats('def', state.defPokemon);
     renderTypes('atk', state.atkPokemon);
     renderTypes('def', state.defPokemon);
+    // Refresh sprites on snapshot/undo restore
+    if (state.atkPokemon && POKEMON_DATA[state.atkPokemon]) loadSprite('atk', POKEMON_DATA[state.atkPokemon].name);
+    else clearSprite('atk');
+    if (state.defPokemon && POKEMON_DATA[state.defPokemon]) loadSprite('def', POKEMON_DATA[state.defPokemon].name);
+    else clearSprite('def');
   }
   // Restore ability active state
   document.querySelectorAll('.ability-btn').forEach(btn => {
@@ -735,6 +973,54 @@ function applyState(s) {
       updateMoveDetails(side, n, val);
     });
   });
+  // Restore natures
+  document.getElementById('atkNatureSelect').value = s.atkNature || '';
+  document.getElementById('defNatureSelect').value = s.defNature || '';
+  updateNatureMod('atk', s.atkNature || '');
+  updateNatureMod('def', s.defNature || '');
+  // Restore IVs/EVs
+  STAT_KEYS.forEach(stat => {
+    const cap = stat.charAt(0).toUpperCase() + stat.slice(1);
+    ['atk','def'].forEach(sd => {
+      const ivEl = document.getElementById(`${sd}Iv${cap}`);
+      const evEl = document.getElementById(`${sd}Ev${cap}`);
+      if (ivEl) { ivEl.value = s[`${sd}Iv${cap}`] ?? 31; document.getElementById(`${sd}IvVal${cap}`).textContent = ivEl.value; }
+      if (evEl) { evEl.value = s[`${sd}Ev${cap}`] ?? 0;  document.getElementById(`${sd}EvVal${cap}`).textContent = evEl.value; }
+    });
+  });
+  updateEvTotal('atk'); updateEvTotal('def');
+  updateAllEffStats('atk'); updateAllEffStats('def');
+  // Restore statuses
+  ['atk','def'].forEach(side => {
+    ['brn','par','psn'].forEach(st => {
+      const btn = document.getElementById(`${side}${st.charAt(0).toUpperCase() + st.slice(1)}`);
+      if (btn) btn.classList.toggle('active', s[`${side}Status`] === st);
+    });
+  });
+  // Restore HP%
+  const hpEl = document.getElementById('atkHpPct');
+  if (hpEl) hpEl.value = s.atkHpPct ?? 100;
+  // Restore flash fire
+  const ffBtn = document.getElementById('atkFlashFireBtn');
+  if (ffBtn) ffBtn.classList.toggle('active', !!s.atkFlashFire);
+  // Restore stat stages
+  ['Atk','Def','Spatk','Spdef','Speed'].forEach(k => {
+    ['atk','def'].forEach(sd => {
+      const el = document.getElementById(`${sd}Stage${k}`);
+      if (el) el.value = s[`${sd}Stage${k}`] ?? 0;
+    });
+  });
+  // Restore items
+  ['atk','def'].forEach(sd => {
+    const itemSel = document.getElementById(`${sd}ItemSelect`);
+    if (itemSel) itemSel.value = s[`${sd}Item`] || '';
+  });
+  // Restore crit hit checkbox
+  const critEl = document.getElementById('critHitCheck');
+  if (critEl) critEl.checked = s.critHit || false;
+  // Restore Deoxys form selectors
+  updateDeoxysFormRow('atk');
+  updateDeoxysFormRow('def');
   updateStepIndicator();
   updateChangedIndicator();
   updateToolbar();
@@ -746,11 +1032,13 @@ function updateToolbar() {
 }
 
 function updateStepIndicator() {
-  const hasPokemon = state.atkPokemon || state.defPokemon;
+  const hasPokemon = state.atkPokemon && state.defPokemon;
   const hasAbility = state.atkAbility || state.defAbility;
   const hasMove    = state.atkMove1 || state.defMove1;
+  const readyCalc  = hasPokemon && hasMove;
   ['step1','step2','step3','step4'].forEach(id => document.getElementById(id).classList.remove('active'));
-  if (hasMove)         document.getElementById('step3').classList.add('active');
+  if (readyCalc)       document.getElementById('step4').classList.add('active');
+  else if (hasMove)    document.getElementById('step3').classList.add('active');
   else if (hasAbility) document.getElementById('step2').classList.add('active');
   else                 document.getElementById('step1').classList.add('active');
 }
@@ -761,22 +1049,58 @@ function updateChangedIndicator() {
   el.classList.toggle('visible', Object.keys(state).some(k => state[k] !== snapshot[k]));
 }
 
-// ── Pokémon select listeners ──────────────────────────────────
+// ── Pokémon search input listeners ───────────────────────────
 ['atk', 'def'].forEach(side => {
-  document.getElementById(`${side}Pokemon`).addEventListener('change', function() {
+  const inp = document.getElementById(`${side}Pokemon`);
+
+  function handlePokemonSelect(pokId) {
     const prev = getState();
     pushUndo(prev);
-    state[`${side}Pokemon`] = this.value;
+    state[`${side}Pokemon`] = pokId;
     state[`${side}Ability`] = '';
-    if (POKEMON_DATA && POKEMON_DATA[this.value]) {
-      renderAbilities(`${side}AbilityRow`, side, POKEMON_DATA[this.value].abilities);
-      updateStats(side, this.value);
-      renderTypes(side, this.value);
-      renderMoves(side, this.value);
+    state[`${side}DeoxysForm`] = 'normal';
+    if (pokId && POKEMON_DATA && POKEMON_DATA[pokId]) {
+      const pok = POKEMON_DATA[pokId];
+      renderAbilities(`${side}AbilityRow`, side, pok.abilities);
+      updateStats(side, pokId);
+      renderTypes(side, pokId);
+      renderMoves(side, pokId);
+      loadSprite(side, pok.name);
+      updateFlashFireBtn(side, pok.abilities);
+      updateDeoxysFormRow(side);
+      updateAllEffStats(side);
+    } else {
+      clearSprite(side);
+      updateDeoxysFormRow(side);
     }
     updateStepIndicator();
     updateChangedIndicator();
+  }
+
+  // Clear input on focus so the full datalist shows immediately
+  inp.addEventListener('focus', function() {
+    this.dataset.prevPok = state[`${side}Pokemon`] || '';
+    this.value = '';
   });
+
+  // If user leaves without selecting, restore the previous Pokemon display
+  inp.addEventListener('blur', function() {
+    if (!this.value.trim()) {
+      this.value = formatPokemonDisplay(this.dataset.prevPok || state[`${side}Pokemon`]);
+    }
+  });
+
+  inp.addEventListener('change', function() {
+    const pokId = pokemonSearchToId[this.value.trim()];
+    if (pokId) {
+      handlePokemonSelect(pokId);
+    } else if (!this.value.trim()) {
+      handlePokemonSelect('');
+    } else {
+      this.value = formatPokemonDisplay(state[`${side}Pokemon`]);
+    }
+  });
+
 });
 
 // ── Move select listeners ─────────────────────────────────────
@@ -823,6 +1147,49 @@ document.getElementById('resetBtn').addEventListener('click', () => {
     renderTypes(side, null);
   });
   state = { ...DEFAULT_STATE };
+  ['atk','def'].forEach(s => {
+    document.getElementById(`${s}NatureSelect`).value = '';
+    document.getElementById(`${s}NatureMod`).textContent = '';
+    ['Brn','Par','Psn'].forEach(st => {
+      const b = document.getElementById(`${s}${st}`);
+      if (b) b.classList.remove('active');
+    });
+    clearSprite(s);
+  });
+  const hpEl = document.getElementById('atkHpPct');
+  if (hpEl) hpEl.value = 100;
+  const ffBtn = document.getElementById('atkFlashFireBtn');
+  if (ffBtn) { ffBtn.classList.remove('active'); ffBtn.style.display = 'none'; }
+  // Reset IVs/EVs to defaults
+  STAT_KEYS.forEach(stat => {
+    const cap = stat.charAt(0).toUpperCase() + stat.slice(1);
+    ['atk','def'].forEach(sd => {
+      const ivEl = document.getElementById(`${sd}Iv${cap}`);
+      const evEl = document.getElementById(`${sd}Ev${cap}`);
+      if (ivEl) { ivEl.value = 31; document.getElementById(`${sd}IvVal${cap}`).textContent = 31; }
+      if (evEl) { evEl.value = 0;  document.getElementById(`${sd}EvVal${cap}`).textContent = 0; }
+    });
+  });
+  updateEvTotal('atk'); updateEvTotal('def');
+  updateAllEffStats('atk'); updateAllEffStats('def');
+  // Reset stages and items
+  ['Atk','Def','Spatk','Spdef','Speed'].forEach(k => {
+    ['atk','def'].forEach(sd => {
+      const el = document.getElementById(`${sd}Stage${k}`);
+      if (el) el.value = 0;
+    });
+  });
+  ['atk','def'].forEach(sd => {
+    const itemSel = document.getElementById(`${sd}ItemSelect`);
+    if (itemSel) itemSel.value = '';
+    document.getElementById(`${sd}Pokemon`).value = '';
+  });
+  // Reset crit and Deoxys form UI
+  const critEl = document.getElementById('critHitCheck');
+  if (critEl) critEl.checked = false;
+  updateDeoxysFormRow('atk');
+  updateDeoxysFormRow('def');
+  document.getElementById('resultContent').innerHTML = '<span class="result-placeholder">Select Pokémon and moves, then click Calculate.</span>';
   updateToolbar();
   updateStepIndicator();
   updateChangedIndicator();
@@ -870,6 +1237,972 @@ setupInfoToggle('defInfoToggle', 'def');
 
 updateToolbar();
 updateStepIndicator();
+
+// ── Microservice endpoints ────────────────────────────────────
+const IMAGE_SVC  = 'http://localhost:5100';
+const NATURE_SVC = 'http://localhost:3001';
+const TYPE_SVC   = 'http://localhost:3002';
+
+// ── Stat / IV/EV constants ────────────────────────────────────
+const STAT_KEYS   = ['hp','atk','def','spatk','spdef','speed'];
+const STAT_LABELS = { hp:'HP', atk:'Atk', def:'Def', spatk:'SpAtk', spdef:'SpDef', speed:'Spd' };
+
+// ── Fetch with 4-second timeout ────────────────────────────────
+async function fetchWithTimeout(url, ms = 4000, options = {}) {
+  const ctrl = new AbortController();
+  const tid  = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { ...options, signal: ctrl.signal });
+    clearTimeout(tid);
+    return r;
+  } catch (e) {
+    clearTimeout(tid);
+    throw e;
+  }
+}
+
+// ── Sprite loader (direct img.src)
+function pokemonNameToSlug(name) {
+  return name.toLowerCase()
+    .replace(/[♀]/g, '-f').replace(/[♂]/g, '-m')
+    .replace(/[\s.':]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+}
+
+function loadSprite(side, pokemonName) {
+  const img = document.getElementById(`${side}Sprite`);
+  const ph  = document.getElementById(`${side}SpritePlaceholder`);
+  if (!img || !ph) return;
+  ph.style.display  = '';
+  ph.textContent    = 'Loading…';
+  img.style.display = 'none';
+  const slug     = pokemonNameToSlug(pokemonName);
+  const spriteUrl = `https://img.pokemondb.net/sprites/ruby-sapphire/normal/${slug}.png`;
+  const fetchUrl  = `${IMAGE_SVC}/fetch?image_url=${encodeURIComponent(spriteUrl)}&width=96&height=96&fit=contain`;
+  img.onload  = () => { ph.style.display = 'none'; img.style.display = ''; };
+  img.onerror = () => { ph.textContent = pokemonName; img.style.display = 'none'; };
+  img.src = fetchUrl;  // img elements bypass CORS — no fetch() needed
+}
+
+function clearSprite(side) {
+  const img = document.getElementById(`${side}Sprite`);
+  const ph  = document.getElementById(`${side}SpritePlaceholder`);
+  if (img) { img.style.display = 'none'; img.src = ''; }
+  if (ph)  { ph.style.display = ''; ph.textContent = 'Select a Pokémon'; }
+}
+
+// ── Nature service ────────────────────────────────────────────
+const natureCache = {};
+async function fetchNature(name) {
+  if (!name) return null;
+  const k = name.toLowerCase();
+  if (natureCache[k] !== undefined) return natureCache[k];
+  try {
+    const r = await fetchWithTimeout(`${NATURE_SVC}/natures/${encodeURIComponent(k)}`);
+    if (!r.ok) { natureCache[k] = null; return null; }
+    const d = await r.json();
+    natureCache[k] = d;
+    return d;
+  } catch { return { __serviceDown: true }; }  // Don't cache — might come back up
+}
+
+const NATURE_NAMES = [
+  'Hardy','Lonely','Brave','Adamant','Naughty',
+  'Bold','Docile','Relaxed','Impish','Lax',
+  'Timid','Hasty','Serious','Jolly','Naive',
+  'Modest','Mild','Quiet','Bashful','Rash',
+  'Calm','Gentle','Sassy','Careful','Quirky'
+];
+
+const STAT_KEY_MAP = { hp:'hp', atk:'attack', def:'defense', spatk:'special_attack', spdef:'special_defense', speed:'speed' };
+const STAT_DISPLAY = { attack:'Atk', defense:'Def', special_attack:'Sp.Atk', special_defense:'Sp.Def', speed:'Speed' };
+const NATURE_EFFECTS = {
+  Hardy:'', Docile:'', Serious:'', Bashful:'', Quirky:'',
+  Lonely:'+Atk / −Def', Brave:'+Atk / −Spe', Adamant:'+Atk / −SpA', Naughty:'+Atk / −SpD',
+  Bold:'+Def / −Atk', Relaxed:'+Def / −Spe', Impish:'+Def / −SpA', Lax:'+Def / −SpD',
+  Timid:'+Spe / −Atk', Hasty:'+Spe / −Def', Jolly:'+Spe / −SpA', Naive:'+Spe / −SpD',
+  Modest:'+SpA / −Atk', Mild:'+SpA / −Def', Quiet:'+SpA / −Spe', Rash:'+SpA / −SpD',
+  Calm:'+SpD / −Atk', Gentle:'+SpD / −Def', Sassy:'+SpD / −Spe', Careful:'+SpD / −SpA',
+};
+
+// Populate nature dropdowns
+['atk','def'].forEach(side => {
+  const sel = document.getElementById(`${side}NatureSelect`);
+  NATURE_NAMES.forEach(n => {
+    const opt = document.createElement('option');
+    opt.value = n;
+    const fx = NATURE_EFFECTS[n];
+    opt.textContent = fx ? `${n}  (${fx})` : n;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', async function() {
+    const prev = getState();
+    pushUndo(prev);
+    state[`${side}Nature`] = this.value;
+    await updateNatureMod(side, this.value);
+    updateAllEffStats(side);
+    updateChangedIndicator();
+  });
+});
+
+async function updateNatureMod(side, natureName) {
+  const el = document.getElementById(`${side}NatureMod`);
+  if (!el) return;
+  if (!natureName) { el.innerHTML = ''; return; }
+  const data = await fetchNature(natureName);
+  if (!data) { el.innerHTML = ''; return; }
+  if (data.__serviceDown) {
+    el.innerHTML = '<span style="color:#c44;font-size:9px;">⚠ nature service offline</span>';
+    return;
+  }
+  const b = data.boosted_stat, l = data.lowered_stat;
+  if (!b || b === l) { el.innerHTML = '<span style="color:#778">neutral</span>'; return; }
+  el.innerHTML = `<span class="nature-boost">+${STAT_DISPLAY[b]||b}</span> <span class="nature-drop">−${STAT_DISPLAY[l]||l}</span>`;
+}
+
+// ── Deoxys form selector ─────────────────────────────────────
+function updateDeoxysFormRow(side) {
+  const pokId = state[`${side}Pokemon`];
+  const deoxys = isDeoxys(pokId);
+  let row = document.getElementById(`${side}DeoxysRow`);
+  if (deoxys) {
+    if (!row) {
+      row = document.createElement('div');
+      row.id = `${side}DeoxysRow`;
+      row.className = 'deoxys-form-row';
+      const lbl = document.createElement('span');
+      lbl.textContent = 'Form:';
+      const sel = document.createElement('select');
+      sel.className = 'item-select';
+      sel.id = `${side}DeoxysFormSel`;
+      [['normal','Normal'],['attack','Attack'],['defense','Defense'],['speed','Speed']].forEach(([v,l]) => {
+        const opt = document.createElement('option');
+        opt.value = v; opt.textContent = l;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', function() {
+        const prev = getState();
+        pushUndo(prev);
+        state[`${side}DeoxysForm`] = this.value;
+        updateStats(side, pokId);
+        updateAllEffStats(side);
+        // Update sprite for chosen form
+        const slug = this.value === 'normal' ? 'deoxys' : `deoxys-${this.value}`;
+        loadSprite(side, slug);
+        updateChangedIndicator();
+      });
+      row.appendChild(lbl);
+      row.appendChild(sel);
+      const pokInput = document.getElementById(`${side}Pokemon`);
+      pokInput.closest('div').after(row);
+    }
+    row.style.display = 'flex';
+    const sel = document.getElementById(`${side}DeoxysFormSel`);
+    if (sel) sel.value = state[`${side}DeoxysForm`] || 'normal';
+    updateStats(side, pokId);
+    updateAllEffStats(side);
+  } else {
+    if (row) row.style.display = 'none';
+  }
+}
+
+// ── Flash Fire button (shown only for Pokemon with that ability) ─
+function updateFlashFireBtn(side, abilities) {
+  if (side !== 'atk') return;
+  let btn = document.getElementById('atkFlashFireBtn');
+  if (!abilities || !abilities.includes('Flash Fire')) {
+    if (btn) { btn.style.display = 'none'; btn.classList.remove('active'); }
+    state.atkFlashFire = false;
+    return;
+  }
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'atkFlashFireBtn';
+    btn.className = 'flash-fire-btn';
+    btn.textContent = 'Flash Fire';
+    btn.title = 'Toggle Flash Fire boost (activate after being hit by Fire)';
+    document.getElementById('atkAbilityRow').appendChild(btn);
+    btn.addEventListener('click', function() {
+      const prev = getState();
+      pushUndo(prev);
+      state.atkFlashFire = !state.atkFlashFire;
+      this.classList.toggle('active', state.atkFlashFire);
+      updateChangedIndicator();
+    });
+  }
+  btn.style.display = '';
+}
+
+// ── Status button listeners ────────────────────────────────────
+['atk','def'].forEach(side => {
+  ['brn','par','psn'].forEach(st => {
+    const btnId = `${side}${st.charAt(0).toUpperCase() + st.slice(1)}`;
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      const prev = getState();
+      pushUndo(prev);
+      if (state[`${side}Status`] === st) {
+        state[`${side}Status`] = '';
+        this.classList.remove('active');
+      } else {
+        state[`${side}Status`] = st;
+        document.querySelectorAll(`.status-btn[data-side="${side}"]`).forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      }
+      updateChangedIndicator();
+    });
+  });
+});
+
+// ── Type matchup service ──────────────────────────────────────
+const matchupCache = {};
+async function fetchTypeMatchup(attacking, defending) {
+  const k = `${attacking}|${defending}`;
+  if (matchupCache[k] !== undefined) return matchupCache[k];
+  try {
+    const r = await fetchWithTimeout(`${TYPE_SVC}/type-matchup?attacking=${encodeURIComponent(attacking)}&defending=${encodeURIComponent(defending)}`);
+    if (!r.ok) { matchupCache[k] = 1.0; return 1.0; }
+    const d = await r.json();
+    matchupCache[k] = d.multiplier;
+    return d.multiplier;
+  } catch { return null; }  // Don't cache — service might be down temporarily
+}
+
+// ── Gen 3 stat formulas ────────────────────────────────────────
+function gen3HP(base, lv, iv = 31, ev = 0) {
+  return Math.floor((2 * base + iv + Math.floor(ev / 4)) * lv / 100) + lv + 10;
+}
+function gen3Stat(base, lv, iv = 31, ev = 0, nm = 1.0) {
+  return Math.floor((Math.floor((2 * base + iv + Math.floor(ev / 4)) * lv / 100) + 5) * nm);
+}
+
+// ── Stage multiplier helper ────────────────────────────────────
+function applyStageMult(stat, stage) {
+  if (!stage) return stat;
+  if (stage > 0) return Math.floor(stat * (2 + stage) / 2);
+  return Math.floor(stat * 2 / (2 + Math.abs(stage)));
+}
+
+// ── Item data ──────────────────────────────────────────────────
+const ATK_ITEM_LIST = [
+  { value:'', label:'— No Item —' },
+  { value:'choice-band',    label:'Choice Band',            statMult:1.5, stat:'atk' },
+  { value:'charcoal',       label:'Charcoal',               typeMult:1.1, mt:'fire' },
+  { value:'mystic-water',   label:'Mystic Water',           typeMult:1.1, mt:'water' },
+  { value:'miracle-seed',   label:'Miracle Seed',           typeMult:1.1, mt:'grass' },
+  { value:'magnet',         label:'Magnet',                 typeMult:1.1, mt:'electric' },
+  { value:'never-melt-ice', label:'Never-Melt Ice',         typeMult:1.1, mt:'ice' },
+  { value:'blackglasses',   label:'BlackGlasses',           typeMult:1.1, mt:'dark' },
+  { value:'silk-scarf',     label:'Silk Scarf',             typeMult:1.1, mt:'normal' },
+  { value:'black-belt',     label:'Black Belt',             typeMult:1.1, mt:'fighting' },
+  { value:'poison-barb',    label:'Poison Barb',            typeMult:1.1, mt:'poison' },
+  { value:'soft-sand',      label:'Soft Sand',              typeMult:1.1, mt:'ground' },
+  { value:'sharp-beak',     label:'Sharp Beak',             typeMult:1.1, mt:'flying' },
+  { value:'twisted-spoon',  label:'Twisted Spoon',          typeMult:1.1, mt:'psychic' },
+  { value:'silver-powder',  label:'Silver Powder',          typeMult:1.1, mt:'bug' },
+  { value:'hard-stone',     label:'Hard Stone',             typeMult:1.1, mt:'rock' },
+  { value:'spell-tag',      label:'Spell Tag',              typeMult:1.1, mt:'ghost' },
+  { value:'dragon-fang',    label:'Dragon Fang',            typeMult:1.1, mt:'dragon' },
+  { value:'metal-coat',     label:'Metal Coat',             typeMult:1.1, mt:'steel' },
+  { value:'sea-incense',    label:'Sea Incense',            typeMult:1.05, mt:'water' },
+  { value:'thick-club',     label:'Thick Club (Marowak)',   statMult:2.0, stat:'atk' },
+  { value:'light-ball',     label:'Light Ball (Pikachu)',   statMult:2.0, stat:'spatk' },
+  { value:'soul-dew',       label:'Soul Dew (Latios/Latias)', statMult:1.5, stat:'spatk' },
+  { value:'deep-sea-tooth', label:'Deep Sea Tooth (Clamperl)', statMult:2.0, stat:'spatk' },
+];
+const DEF_ITEM_LIST = [
+  { value:'', label:'— No Item —' },
+  { value:'soul-dew',       label:'Soul Dew (Latios/Latias)',  statMult:1.5, stat:'spdef' },
+  { value:'deep-sea-scale', label:'Deep Sea Scale (Clamperl)', statMult:2.0, stat:'spdef' },
+  // Type-resist berries — halve damage from super-effective moves of matching type
+  { value:'occa-berry',   label:'Occa Berry (½ Fire SE)',    resistType:'fire' },
+  { value:'passho-berry', label:'Passho Berry (½ Water SE)', resistType:'water' },
+  { value:'wacan-berry',  label:'Wacan Berry (½ Elec SE)',   resistType:'electric' },
+  { value:'rindo-berry',  label:'Rindo Berry (½ Grass SE)',  resistType:'grass' },
+  { value:'yache-berry',  label:'Yache Berry (½ Ice SE)',    resistType:'ice' },
+  { value:'chople-berry', label:'Chople Berry (½ Fight SE)', resistType:'fighting' },
+  { value:'kebia-berry',  label:'Kebia Berry (½ Poison SE)', resistType:'poison' },
+  { value:'shuca-berry',  label:'Shuca Berry (½ Ground SE)', resistType:'ground' },
+  { value:'coba-berry',   label:'Coba Berry (½ Flying SE)',  resistType:'flying' },
+  { value:'payapa-berry', label:'Payapa Berry (½ Psych SE)', resistType:'psychic' },
+  { value:'tanga-berry',  label:'Tanga Berry (½ Bug SE)',    resistType:'bug' },
+  { value:'charti-berry', label:'Charti Berry (½ Rock SE)',  resistType:'rock' },
+  { value:'kasib-berry',  label:'Kasib Berry (½ Ghost SE)',  resistType:'ghost' },
+  { value:'haban-berry',  label:'Haban Berry (½ Dragon SE)', resistType:'dragon' },
+  { value:'colbur-berry', label:'Colbur Berry (½ Dark SE)',  resistType:'dark' },
+  { value:'babiri-berry', label:'Babiri Berry (½ Steel SE)', resistType:'steel' },
+  { value:'chilan-berry', label:'Chilan Berry (½ Normal)',   resistType:'normal', alwaysActive:true },
+];
+function getDefBerryMult(itemVal, moveType, typeMult) {
+  const item = DEF_ITEM_LIST.find(i => i.value === itemVal);
+  if (!item || !item.resistType) return 1.0;
+  if (item.resistType !== moveType.toLowerCase()) return 1.0;
+  if (!item.alwaysActive && typeMult <= 1.0) return 1.0;
+  return 0.5;
+}
+
+function getAtkItemStatMult(itemVal, statName) {
+  const item = ATK_ITEM_LIST.find(i => i.value === itemVal);
+  if (!item || !item.statMult) return 1.0;
+  return item.stat === statName ? item.statMult : 1.0;
+}
+function getAtkItemTypeMult(itemVal, moveType) {
+  const item = ATK_ITEM_LIST.find(i => i.value === itemVal);
+  if (!item || !item.typeMult) return 1.0;
+  return item.mt === moveType.toLowerCase() ? item.typeMult : 1.0;
+}
+function getDefItemStatMult(itemVal, statName) {
+  const item = DEF_ITEM_LIST.find(i => i.value === itemVal);
+  if (!item || !item.statMult) return 1.0;
+  return item.stat === statName ? item.statMult : 1.0;
+}
+
+// ── Item UI ────────────────────────────────────────────────────
+function buildItemSection(side) {
+  const row = document.getElementById(`${side}ItemRow`);
+  if (!row) return;
+  const lbl = document.createElement('span');
+  lbl.className = 'label';
+  lbl.style.fontSize = '11px';
+  lbl.textContent = 'Item:';
+  const sel = document.createElement('select');
+  sel.className = 'item-select';
+  sel.id = `${side}ItemSelect`;
+  const list = side === 'atk' ? ATK_ITEM_LIST : DEF_ITEM_LIST;
+  list.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.value;
+    opt.textContent = item.label;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', function() {
+    const prev = getState();
+    pushUndo(prev);
+    state[`${side}Item`] = this.value;
+    updateChangedIndicator();
+  });
+  row.appendChild(lbl);
+  row.appendChild(sel);
+}
+
+// ── Stage UI — adds a ± column to the stats table ────────────
+function buildStageSection(side) {
+  // Hide old placeholder div (no longer used)
+  const section = document.getElementById(`${side}StageSection`);
+  if (section) section.style.display = 'none';
+
+  const table = document.getElementById(`${side}StatsTable`);
+  if (!table) return;
+
+  // Add header column
+  const thead = table.querySelector('thead tr');
+  if (thead && thead.cells.length < 3) {
+    const th = document.createElement('th');
+    th.textContent = '±';
+    th.title = 'Stat stage (−6 to +6)';
+    th.style.cssText = 'font-size:9px;color:#556;';
+    thead.appendChild(th);
+  }
+
+  // stat id suffix → state key suffix (null = no stage for HP)
+  const statToKey = { hp: null, atk:'Atk', def:'Def', spatk:'Spatk', spdef:'Spdef', speed:'Speed' };
+
+  table.querySelectorAll('tbody tr').forEach(row => {
+    if (row.classList.contains('stat-extra')) {
+      const td = row.querySelector('td[colspan]');
+      if (td) td.colSpan = 3;
+      return;
+    }
+    if (row.cells.length >= 3) return; // Already processed
+
+    const statCell = row.querySelector('td[id]');
+    const td = document.createElement('td');
+
+    if (statCell) {
+      const statName = statCell.id.split('-').slice(1).join(''); // 'hp','atk','spatk' etc.
+      const key = statToKey[statName];
+
+      if (key === null) {
+        td.textContent = '—';
+        td.style.cssText = 'font-size:9px;color:#778;text-align:center;';
+      } else if (key) {
+        const sel = document.createElement('select');
+        sel.className = 'stage-sel';
+        sel.id = `${side}Stage${key}`;
+        for (let v = -6; v <= 6; v++) {
+          const opt = document.createElement('option');
+          opt.value = v;
+          opt.textContent = v > 0 ? `+${v}` : String(v);
+          if (v === 0) opt.selected = true;
+          sel.appendChild(opt);
+        }
+        sel.addEventListener('change', function() {
+          const prev = getState();
+          pushUndo(prev);
+          state[`${side}Stage${key}`] = parseInt(this.value);
+          updateChangedIndicator();
+        });
+        td.appendChild(sel);
+      } else {
+        td.textContent = '—';
+        td.style.cssText = 'font-size:9px;color:#778;text-align:center;';
+      }
+    }
+    row.appendChild(td);
+  });
+}
+
+// ── IV / EV UI ─────────────────────────────────────────────────
+function buildIvEvSection(side) {
+  const section = document.getElementById(`${side}IvevSection`);
+  if (!section) return;
+
+  const toggleBtn = document.createElement('button');
+  toggleBtn.className = 'ivev-toggle-btn';
+  toggleBtn.id        = `${side}IvevToggle`;
+  toggleBtn.textContent = '▸ IV / EV';
+  section.appendChild(toggleBtn);
+
+  const panel = document.createElement('div');
+  panel.className = 'ivev-panel';
+  panel.id        = `${side}IvevPanel`;
+  panel.style.display = 'none';
+
+  const totalDiv = document.createElement('div');
+  totalDiv.className = 'ivev-total';
+  totalDiv.innerHTML = `EVs used: <span id="${side}EvUsed">0</span> / 510`;
+  panel.appendChild(totalDiv);
+
+  STAT_KEYS.forEach(stat => {
+    const cap = stat.charAt(0).toUpperCase() + stat.slice(1);
+    const row = document.createElement('div');
+    row.className = 'ivev-row';
+    row.innerHTML = `
+      <span class="ivev-stat">${STAT_LABELS[stat]}</span>
+      <div class="ivev-group">
+        <span class="ivev-lbl">IV</span>
+        <input type="range" class="iv-slider" id="${side}Iv${cap}" min="0" max="31" value="31" step="1">
+        <span class="ivev-num" id="${side}IvVal${cap}">31</span>
+      </div>
+      <div class="ivev-group">
+        <span class="ivev-lbl">EV</span>
+        <input type="range" class="ev-slider" id="${side}Ev${cap}" min="0" max="252" value="0" step="4">
+        <span class="ivev-num" id="${side}EvVal${cap}">0</span>
+      </div>
+      <span class="ivev-eff" id="${side}Eff${cap}">—</span>`;
+    panel.appendChild(row);
+
+    row.querySelector(`#${side}Iv${cap}`).addEventListener('input', function() {
+      const prev = getState();
+      pushUndo(prev);
+      state[`${side}Iv${cap}`] = parseInt(this.value);
+      document.getElementById(`${side}IvVal${cap}`).textContent = this.value;
+      updateEffStat(side, stat);
+      updateChangedIndicator();
+    });
+
+    row.querySelector(`#${side}Ev${cap}`).addEventListener('input', function() {
+      const prev = getState();
+      pushUndo(prev);
+      const newVal = parseInt(this.value);
+      // Enforce 510 total EV cap
+      const usedByOthers = STAT_KEYS.reduce((sum, s) => {
+        if (s === stat) return sum;
+        const c = s.charAt(0).toUpperCase() + s.slice(1);
+        return sum + (state[`${side}Ev${c}`] || 0);
+      }, 0);
+      const capped = Math.min(newVal, 510 - usedByOthers, 252);
+      this.value = capped;
+      state[`${side}Ev${cap}`] = capped;
+      document.getElementById(`${side}EvVal${cap}`).textContent = capped;
+      updateEvTotal(side);
+      updateEffStat(side, stat);
+      updateChangedIndicator();
+    });
+  });
+
+  section.appendChild(panel);
+
+  toggleBtn.addEventListener('click', () => {
+    const open = panel.style.display !== 'none';
+    panel.style.display   = open ? 'none' : '';
+    toggleBtn.textContent = open ? '▸ IV / EV' : '▾ IV / EV';
+  });
+}
+
+function updateEvTotal(side) {
+  const total = STAT_KEYS.reduce((sum, stat) => {
+    const c = stat.charAt(0).toUpperCase() + stat.slice(1);
+    return sum + (state[`${side}Ev${c}`] || 0);
+  }, 0);
+  const el = document.getElementById(`${side}EvUsed`);
+  if (el) el.textContent = total;
+}
+
+function updateEffStat(side, stat) {
+  const cap   = stat.charAt(0).toUpperCase() + stat.slice(1);
+  const pokId = state[`${side}Pokemon`];
+  const el    = document.getElementById(`${side}Eff${cap}`);
+  if (!el) return;
+  if (!pokId || !POKEMON_DATA || !POKEMON_DATA[pokId]) { el.textContent = '—'; return; }
+  const baseStats = getBaseStats(pokId, side);
+  const base = (baseStats || POKEMON_DATA[pokId].stats)[stat];
+  const iv     = state[`${side}Iv${cap}`] ?? 31;
+  const ev     = state[`${side}Ev${cap}`] ?? 0;
+  const level  = parseInt(document.getElementById('levelInput')?.value) || 100;
+  const natKey = (state[`${side}Nature`] || '').toLowerCase();
+  const natData = natureCache[natKey] || null;
+  const nm      = natData ? (natData.modifiers[STAT_KEY_MAP[stat]] ?? 1.0) : 1.0;
+  const eff     = stat === 'hp' ? gen3HP(base, level, iv, ev) : gen3Stat(base, level, iv, ev, nm);
+  let ind = '';
+  if (nm > 1.0) ind = '<span class="nature-boost">▲</span>';
+  else if (nm < 1.0) ind = '<span class="nature-drop">▼</span>';
+  el.innerHTML = eff + ind;
+}
+
+function updateAllEffStats(side) {
+  STAT_KEYS.forEach(stat => updateEffStat(side, stat));
+}
+
+// Build UI sections on load
+buildItemSection('atk');
+buildItemSection('def');
+buildStageSection('atk');
+buildStageSection('def');
+buildIvEvSection('atk');
+buildIvEvSection('def');
+
+// Update effective stats when level changes
+document.getElementById('levelInput').addEventListener('input', () => {
+  updateAllEffStats('atk');
+  updateAllEffStats('def');
+});
+
+// ── Gen 3 damage formula ──────────────────────────────────────
+function applyTypeMult(dmg, mult) {
+  if (mult === 0)    return 0;
+  if (mult === 0.25) return Math.floor(Math.floor(dmg / 2) / 2);
+  if (mult === 0.5)  return Math.floor(dmg / 2);
+  if (mult === 2.0)  return dmg * 2;
+  if (mult === 4.0)  return dmg * 4;
+  return dmg; // 1.0
+}
+
+function calcDamageRange({ level, power, moveType, dmgClass, atkStat, defStat,
+                            atkTypes, defTypes, atkAbility, defAbility,
+                            atkStatus, defStatus, atkHpPct, weather, typeMult,
+                            atkFlashFire, atkItemBoost = 1.0, crit = false }) {
+  if (!power || power <= 0) return null;
+
+  const mt = moveType.toLowerCase();
+
+  // Defender ability immunities
+  if (defAbility === 'Levitate'      && mt === 'ground')   return { immune: 'Levitate' };
+  if (defAbility === 'Water Absorb'  && mt === 'water')    return { immune: 'Water Absorb' };
+  if (defAbility === 'Volt Absorb'   && mt === 'electric') return { immune: 'Volt Absorb' };
+  if (defAbility === 'Lightning Rod' && mt === 'electric') return { immune: 'Lightning Rod' };
+  if (defAbility === 'Flash Fire'    && mt === 'fire')     return { immune: 'Flash Fire' };
+  if (defAbility === 'Wonder Guard'  && typeMult <= 1.0)   return { immune: 'Wonder Guard' };
+  if (typeMult === 0) return { immune: 'type immunity' };
+
+  // Attacker stat modifier (ability effects applied to pre-stage stat)
+  let atkMod = 1.0;
+  if ((atkAbility === 'Huge Power' || atkAbility === 'Pure Power') && dmgClass === 'Physical') atkMod *= 2.0;
+  if (atkAbility === 'Hustle'   && dmgClass === 'Physical') atkMod *= 1.5;
+  if (atkAbility === 'Guts'     && dmgClass === 'Physical' && atkStatus) atkMod *= 1.5;
+  if (atkAbility === 'Blaze'    && mt === 'fire'    && atkHpPct <= 33) atkMod *= 1.5;
+  if (atkAbility === 'Torrent'  && mt === 'water'   && atkHpPct <= 33) atkMod *= 1.5;
+  if (atkAbility === 'Overgrow' && mt === 'grass'   && atkHpPct <= 33) atkMod *= 1.5;
+  if (atkAbility === 'Swarm'    && mt === 'bug'     && atkHpPct <= 33) atkMod *= 1.5;
+  if (atkAbility === 'Flash Fire' && atkFlashFire   && mt === 'fire')   atkMod *= 1.5;
+
+  // Defender stat modifier
+  let defMod = 1.0;
+  if (defAbility === 'Marvel Scale' && defStatus && dmgClass === 'Physical') defMod *= 1.5;
+
+  const atkFinal = Math.floor(atkStat * atkMod);
+  const defFinal = Math.floor(defStat * defMod);
+
+  // Base damage (Gen 3 exact formula)
+  const base = Math.floor(Math.floor((Math.floor(2 * level / 5 + 2) * power * atkFinal) / defFinal / 50)) + 2;
+
+  // Weather modifier (applied before random per Gen 3 order)
+  let d = base;
+  if (weather === 'sun')  { if (mt === 'fire')  d = Math.floor(d * 1.5); else if (mt === 'water') d = Math.floor(d / 2); }
+  if (weather === 'rain') { if (mt === 'water') d = Math.floor(d * 1.5); else if (mt === 'fire')  d = Math.floor(d / 2); }
+
+  // Type-enhancing item (equivalent to base power boost — applied before random)
+  if (atkItemBoost !== 1.0) d = Math.floor(d * atkItemBoost);
+
+  // Critical hit ×2 (Gen 3: applied before random roll)
+  if (crit) d = Math.floor(d * 2);
+
+  // Random roll: Gen 3 rolls integer 217–255, damage = floor(d * roll / 255)
+  // Applied HERE — before STAB and type effectiveness
+  const maxRoll = d;
+  const minRoll = Math.floor(d * 217 / 255);
+
+  // Effective type multiplier (Thick Fat halves Fire/Ice)
+  let effTypeMult = typeMult;
+  if (defAbility === 'Thick Fat' && (mt === 'fire' || mt === 'ice')) effTypeMult *= 0.5;
+
+  const stab = atkTypes.some(t => t.toLowerCase() === mt);
+  // Crit ignores burn penalty in Gen 3
+  const burn = !crit && dmgClass === 'Physical' && atkStatus === 'brn' && atkAbility !== 'Guts';
+
+  function postRandom(dmg) {
+    if (stab) dmg = Math.floor(dmg * 1.5);       // STAB after random
+    dmg = applyTypeMult(dmg, effTypeMult);         // type effectiveness after random
+    if (burn) dmg = Math.floor(dmg / 2);          // burn after random
+    return dmg;
+  }
+
+  const minD = postRandom(minRoll);
+  const maxD = postRandom(maxRoll);
+
+  return { min: minD, max: maxD, typeMult: effTypeMult, stab, possible: true };
+}
+
+// ── Critical hit checkbox ──────────────────────────────────────
+document.getElementById('critHitCheck').addEventListener('change', function() {
+  const prev = getState();
+  pushUndo(prev);
+  state.critHit = this.checked;
+  updateChangedIndicator();
+});
+
+// ── Calculate button ──────────────────────────────────────────
+document.getElementById('calcBtn').addEventListener('click', async function() {
+  const btn = this;
+  btn.disabled    = true;
+  btn.textContent = '…';
+  const rc = document.getElementById('resultContent');
+
+  try {
+    rc.innerHTML = '<span class="result-placeholder">Calculating…</span>';
+
+    const atkId = state.atkPokemon;
+    const defId = state.defPokemon;
+    if (!atkId || !defId || !POKEMON_DATA) {
+      rc.innerHTML = '<span class="result-error">Select both an attacking and defending Pokémon first.</span>';
+      return;
+    }
+
+    const atkPok   = POKEMON_DATA[atkId];
+    const defPok   = POKEMON_DATA[defId];
+    const level    = Math.max(1, Math.min(100, parseInt(document.getElementById('levelInput').value) || 100));
+    const weather  = document.getElementById('weatherSelect').value;
+    const atkHpPct = parseInt(document.getElementById('atkHpPct')?.value) || 100;
+    const crit     = state.critHit || false;
+
+    // Fetch natures in parallel
+    const [atkNatData, defNatData] = await Promise.all([
+      fetchNature(state.atkNature),
+      fetchNature(state.defNature)
+    ]);
+
+    // Block calculation if nature service is down and a non-neutral nature is selected
+    const atkNatureSelected = state.atkNature && state.atkNature !== 'None' && state.atkNature !== '';
+    const defNatureSelected = state.defNature && state.defNature !== 'None' && state.defNature !== '';
+    if ((atkNatData?.__serviceDown && atkNatureSelected) || (defNatData?.__serviceDown && defNatureSelected)) {
+      rc.innerHTML = '<span class="result-error">⚠ Please ensure the Nature Stat microservice is running (port 3001).</span>';
+      return;
+    }
+
+    const atkNM = stat => (atkNatData && !atkNatData.__serviceDown) ? (atkNatData.modifiers[STAT_KEY_MAP[stat]] ?? 1.0) : 1.0;
+    const defNM = stat => (defNatData && !defNatData.__serviceDown) ? (defNatData.modifiers[STAT_KEY_MAP[stat]] ?? 1.0) : 1.0;
+
+    // Defender HP using Deoxys-aware base stats
+    const defBaseStats = getBaseStats(defId, 'def');
+    const defHP = gen3HP(defBaseStats.hp, level, state.defIvHp ?? 31, state.defEvHp ?? 0);
+
+    // Collect attacking moves with base power (ignore Status)
+    const rawMoves = [1,2,3,4]
+      .map(n => ({ n, key: state[`atkMove${n}`] }))
+      .filter(({ key }) => key && MOVE_DATA && MOVE_DATA[key])
+      .map(({ n, key }) => ({ n, key, m: MOVE_DATA[key] }))
+      .filter(({ m }) => m.power > 0 && m.damageClass !== 'Status');
+
+    if (rawMoves.length === 0) {
+      rc.innerHTML = '<span class="result-placeholder">Select at least one damaging move (base power &gt; 0) for the attacker.</span>';
+      return;
+    }
+
+    // Pre-process moves: apply Weather Ball type/power override
+    const moves = rawMoves.map(({ n, key, m }) => {
+      let effectivePower = m.power;
+      let effectiveType  = m.type;
+      if (m.name === 'Weather Ball' && weather !== 'none') {
+        effectivePower = 100;
+        if (weather === 'sun')  effectiveType = 'Fire';
+        if (weather === 'rain') effectiveType = 'Water';
+        if (weather === 'sand') effectiveType = 'Rock';
+        if (weather === 'hail') effectiveType = 'Ice';
+      }
+      return { n, key, m, effectivePower, effectiveType };
+    });
+
+    // Fetch all type matchups in parallel using effective move types
+    const defTypeStr  = defPok.types.map(t => t.toLowerCase()).join(',');
+    const multipliers = await Promise.all(
+      moves.map(({ effectiveType }) => fetchTypeMatchup(effectiveType.toLowerCase(), defTypeStr))
+    );
+
+    // Block calculation if type matchup service is down
+    if (multipliers.some(mult => mult === null)) {
+      rc.innerHTML = '<span class="result-error">⚠ Please ensure the Type Matchup microservice is running (port 3002).</span>';
+      return;
+    }
+
+    const atkBaseStats = getBaseStats(atkId, 'atk');
+
+    const critLabel = crit ? ' <span style="color:#c84;font-size:10px;">[Critical Hit]</span>' : '';
+    let html = `<div class="result-title">vs ${defPok.name} (${defHP} HP)${critLabel}</div>`;
+
+    moves.forEach(({ m, effectivePower, effectiveType }, i) => {
+      const typeMult = multipliers[i];
+      const isPhys = m.damageClass === 'Physical';
+
+      // Crit ignores attacker's negative stages and defender's positive stages (Gen 3)
+      const atkRawStage = isPhys ? (state.atkStageAtk || 0) : (state.atkStageSpatk || 0);
+      const defRawStage = isPhys ? (state.defStageDef || 0) : (state.defStageSpdef || 0);
+      const atkStage = crit ? Math.max(0, atkRawStage) : atkRawStage;
+      const defStage = crit ? Math.min(0, defRawStage) : defRawStage;
+
+      // Compute attacker stat with nature, stage, item boost
+      let atkStat = isPhys
+        ? gen3Stat(atkBaseStats.atk,   level, state.atkIvAtk   ?? 31, state.atkEvAtk   ?? 0, atkNM('atk'))
+        : gen3Stat(atkBaseStats.spatk, level, state.atkIvSpatk ?? 31, state.atkEvSpatk ?? 0, atkNM('spatk'));
+      atkStat = applyStageMult(atkStat, atkStage);
+      const atkStatName = isPhys ? 'atk' : 'spatk';
+      const atkStatItemMult = getAtkItemStatMult(state.atkItem || '', atkStatName);
+      if (atkStatItemMult !== 1.0) atkStat = Math.floor(atkStat * atkStatItemMult);
+
+      // Compute defender stat with nature, stage, item boost
+      let defStat = isPhys
+        ? gen3Stat(defBaseStats.def,   level, state.defIvDef   ?? 31, state.defEvDef   ?? 0, defNM('def'))
+        : gen3Stat(defBaseStats.spdef, level, state.defIvSpdef ?? 31, state.defEvSpdef ?? 0, defNM('spdef'));
+      defStat = applyStageMult(defStat, defStage);
+      const defStatName = isPhys ? 'def' : 'spdef';
+      const defStatItemMult = getDefItemStatMult(state.defItem || '', defStatName);
+      if (defStatItemMult !== 1.0) defStat = Math.floor(defStat * defStatItemMult);
+
+      // Type-enhancing item multiplier (applied before random in Gen 3)
+      const atkItemBoost = getAtkItemTypeMult(state.atkItem || '', effectiveType);
+
+      const res = calcDamageRange({
+        level, power: effectivePower, moveType: effectiveType, dmgClass: m.damageClass,
+        atkStat, defStat,
+        atkTypes: atkPok.types, defTypes: defPok.types,
+        atkAbility: state.atkAbility, defAbility: state.defAbility,
+        atkStatus: state.atkStatus,   defStatus: state.defStatus,
+        atkHpPct, weather, typeMult,  atkFlashFire: state.atkFlashFire,
+        atkItemBoost, crit,
+      });
+
+      // Apply defender berry halving after damage range is computed
+      if (res && res.possible) {
+        const berryMult = getDefBerryMult(state.defItem || '', effectiveType.toLowerCase(), res.typeMult);
+        if (berryMult !== 1.0) {
+          res.min = Math.floor(res.min * berryMult);
+          res.max = Math.floor(res.max * berryMult);
+        }
+      }
+
+      const moveName = m.name || 'Move';
+      const typeLabel = effectiveType.toLowerCase() !== m.type.toLowerCase() ? ` [${effectiveType}]` : '';
+      html += `<div class="result-move-block">`;
+      html += `<div class="result-move-name" title="${moveName}">${moveName}${typeLabel}</div>`;
+
+      if (!res) {
+        html += `<div class="result-line result-error">No base power</div>`;
+      } else if (res.immune) {
+        html += `<div class="result-line result-immune">Immune (${res.immune})</div>`;
+      } else {
+        const minPct   = (res.min / defHP * 100).toFixed(1);
+        const maxPct   = (res.max / defHP * 100).toFixed(1);
+        const effClass = res.typeMult >= 2 ? 'result-se' : res.typeMult < 1 ? 'result-nve' : '';
+        const stabStr  = res.stab ? ' +STAB' : '';
+        const multStr  = res.typeMult !== 1.0 ? ` (${res.typeMult}\xD7)` : '';
+        html += `<div class="result-line ${effClass}">${res.min}–${res.max}${stabStr}${multStr}</div>`;
+        html += `<div class="result-line">${minPct}–${maxPct}% HP</div>`;
+        const barPct   = Math.min(100, Math.round(parseFloat(maxPct)));
+        const barClass = barPct >= 100 ? 'ko' : barPct >= 50 ? 'high' : '';
+        html += `<div class="dmg-bar-wrap"><div class="dmg-bar ${barClass}" style="width:${barPct}%"></div></div>`;
+      }
+      html += `</div>`;
+    });
+
+    rc.innerHTML = html;
+  } catch (err) {
+    console.error('Calculation error:', err);
+    if (rc) rc.innerHTML = `<span class="result-error">Error: ${err.message || 'See browser console (F12).'}</span>`;
+  } finally {
+    btn.disabled    = false;
+    btn.textContent = 'Calculate';
+  }
+});
+
+// ── Pokémon color theme ────────────────────────────────────────
+
+function hexToRgb(h) {
+  return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+}
+function rgbLuminance([r,g,b]) {
+  const c = v => { v/=255; return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4; };
+  return 0.2126*c(r)+0.7152*c(g)+0.0722*c(b);
+}
+function rgbSaturation([r,g,b]) {
+  r/=255; g/=255; b/=255;
+  const max=Math.max(r,g,b), min=Math.min(r,g,b), l=(max+min)/2;
+  return max===min ? 0 : (max-min)/(1-Math.abs(2*l-1));
+}
+function blendWhite(h, t) {
+  const [r,g,b]=hexToRgb(h);
+  return '#'+[r,g,b].map(v=>Math.round(v+(255-v)*t).toString(16).padStart(2,'0')).join('');
+}
+function blendBlack(h, t) {
+  const [r,g,b]=hexToRgb(h);
+  return '#'+[r,g,b].map(v=>Math.round(v*(1-t)).toString(16).padStart(2,'0')).join('');
+}
+
+function deriveTheme(hexColors) {
+  const rgbs = hexColors.map(hexToRgb);
+  const lums = rgbs.map(rgbLuminance);
+  const sats = rgbs.map(rgbSaturation);
+
+  const indexed = hexColors.map((c,i)=>({c, l:lums[i], s:sats[i]}));
+  const sorted  = [...indexed].sort((a,b)=>a.l-b.l);
+
+  // Most saturated color is the accent/signature
+  const accentEntry = indexed.reduce((best,x)=>x.s>best.s?x:best);
+  const accent = accentEntry.c;
+  const accentLum = accentEntry.l;
+
+  // Backgrounds: always pushed light for readability
+  const lightLum = sorted[sorted.length-1].l;
+  const lightBase = sorted[sorted.length-1].c;
+  const pageBg   = blendWhite(lightLum > 0.5 ? lightBase : accent, lightLum > 0.5 ? 0.35 : 0.72);
+  const outerBg  = blendWhite(lightLum > 0.5 ? lightBase : accent, lightLum > 0.5 ? 0.18 : 0.58);
+  const surfaceBg = blendWhite(accent, 0.62);
+  const boxBg     = blendWhite(accent, 0.70);
+  const tableHead = blendWhite(accent, 0.44);
+  const tableCell = blendWhite(accent, 0.76);
+  const inputBg   = blendWhite(accent, 0.52);
+
+  // Borders: darkened accent
+  const borderStrong = accentLum > 0.35 ? blendBlack(accent, 0.45) : blendBlack(accent, 0.15);
+  const borderMid    = accentLum > 0.35 ? blendBlack(accent, 0.20) : blendWhite(accent, 0.15);
+
+  // Button: dark enough to show white text, tinted with accent
+  const btnBg     = accentLum > 0.30 ? blendBlack(accent, 0.40) : blendBlack(accent, 0.15);
+  const btnBorder = blendBlack(accent, 0.58);
+  const btnHover  = blendBlack(btnBg, 0.15);
+  const btnBgLum  = rgbLuminance(hexToRgb(btnBg));
+  const btnText   = btnBgLum > 0.30 ? '#111827' : '#ffffff';
+
+  // Input / select text: dark tint of accent, always readable on light input bg
+  const selectText = blendBlack(accent, 0.58);
+
+  // Body text: near-black with faint accent tint
+  const [ar,ag,ab] = hexToRgb(accent);
+  const textMain = '#' + [ar,ag,ab]
+    .map(v => Math.round(v*0.06+12).toString(16).padStart(2,'0')).join('');
+
+  return { pageBg, outerBg, surfaceBg, boxBg, tableHead, tableCell, inputBg,
+           borderStrong, borderMid, btnBg, btnBorder, btnHover, btnText, selectText, textMain };
+}
+
+function buildThemeCSS(t) {
+  return [
+    `body.pk-themed{background:${t.pageBg};color:${t.textMain}}`,
+    `body.pk-themed .steps,body.pk-themed .compare-bar{background:${t.surfaceBg};border-color:${t.borderMid};color:${t.textMain}}`,
+    `body.pk-themed .step.active{background:${t.inputBg};color:${t.selectText}}`,
+    `body.pk-themed .step-num{background:${t.borderStrong};color:#fff}`,
+    `body.pk-themed .step.active .step-num{background:${t.selectText};color:#fff}`,
+    `body.pk-themed .step-arrow{color:${t.borderMid}}`,
+    `body.pk-themed .toolbar-btn{background:${t.surfaceBg};border-color:${t.borderMid};color:${t.textMain}}`,
+    `body.pk-themed .toolbar-btn:hover:not(:disabled){background:${t.tableCell}}`,
+    `body.pk-themed .toolbar-btn.reset{background:#f0c888;border-color:#c09040;color:#3a2000}`,
+    `body.pk-themed .toolbar-btn.theme-btn{background:${t.btnBg};border-color:${t.btnBorder};color:${t.btnText}}`,
+    `body.pk-themed .toolbar-btn.theme-btn:hover:not(:disabled){background:${t.btnHover}}`,
+    `body.pk-themed .toolbar-btn.theme-btn.active{background:${t.btnBorder};border-color:${blendBlack(t.btnBorder,0.2)}}`,
+    `body.pk-themed .compare-bar .snap-btn{background:${t.inputBg};border-color:${t.borderStrong};color:${t.selectText}}`,
+    `body.pk-themed .compare-bar .snap-btn:hover{background:${t.tableHead}}`,
+    `body.pk-themed .outer{background:${t.outerBg};border-color:${t.borderMid}}`,
+    `body.pk-themed .pokemon-select,body.pk-themed .move-select,body.pk-themed .nature-select,body.pk-themed .item-select,body.pk-themed .stage-sel,body.pk-themed input[type="text"],body.pk-themed input[type="number"]{background:${t.inputBg};border-color:${t.borderStrong};color:${t.selectText}}`,
+    `body.pk-themed .stats-box,body.pk-themed .moves-box{background:${t.boxBg};border-color:${t.borderStrong}}`,
+    `body.pk-themed .stats-table th,body.pk-themed .moves-table th{background:${t.tableHead};border-color:${t.borderMid};color:${t.textMain}}`,
+    `body.pk-themed .stats-table td,body.pk-themed .moves-table td{background:${t.tableCell};border-color:${t.borderMid};color:${t.textMain}}`,
+    `body.pk-themed .stat-extra td{background:${t.tableCell} !important;color:${t.textMain}}`,
+    `body.pk-themed .label,body.pk-themed .stats-title,body.pk-themed .moves-title{color:${t.textMain}}`,
+    `body.pk-themed .crit-label,body.pk-themed .deoxys-form-row{color:${t.selectText}}`,
+    `body.pk-themed .calc-btn{background:${t.btnBg};border-color:${t.btnBorder};color:${t.btnText}}`,
+    `body.pk-themed .calc-btn:hover:not(:disabled){background:${t.btnHover}}`,
+    `body.pk-themed .calc-results{background:${t.boxBg};border-color:${t.borderStrong}}`,
+    `body.pk-themed .result-move-block{background:${t.tableCell}}`,
+    `body.pk-themed .result-title,body.pk-themed .result-line{color:${t.textMain}}`,
+    `body.pk-themed .result-placeholder{color:${t.borderStrong}}`,
+    `body.pk-themed .ivev-panel{background:${t.tableCell};border-color:${t.borderMid}}`,
+    `body.pk-themed .ivev-toggle-btn{background:${t.tableHead};border-color:${t.borderMid};color:${t.textMain}}`,
+    `body.pk-themed .info-toggle{background:${t.tableHead};border-color:${t.borderMid};color:${t.textMain}}`,
+    `body.pk-themed .snapshot-summary{color:${t.textMain}}`,
+    `body.pk-themed .toolbar-label{color:${t.selectText}}`,
+    `body.pk-themed .ivev-stat,body.pk-themed .ivev-lbl,body.pk-themed .ivev-total{color:${t.textMain}}`,
+  ].join('\n');
+}
+
+async function applyPokemonTheme() {
+  const btn = document.getElementById('themeBtn');
+
+  if (document.body.classList.contains('pk-themed')) {
+    document.body.classList.remove('pk-themed');
+    document.getElementById('pokemonTheme').textContent = '';
+    btn.classList.remove('active');
+    btn.textContent = '🎨 Theme';
+    return;
+  }
+
+  const pokId = state.atkPokemon;
+  if (!pokId || !POKEMON_DATA || !POKEMON_DATA[pokId]) {
+    alert('Select an attacking Pokémon first.');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '…';
+
+  try {
+    const slug = pokemonNameToSlug(POKEMON_DATA[pokId].name);
+    const spriteUrl = `https://img.pokemondb.net/sprites/ruby-sapphire/normal/${slug}.png`;
+    const fetcherUrl = `http://localhost:5100/fetch?image_url=${encodeURIComponent(spriteUrl)}&width=96&height=96&fit=contain`;
+
+    const imgResp = await fetchWithTimeout(fetcherUrl, 6000);
+    if (!imgResp.ok) throw new Error('Image Fetcher microservice (port 5100) is not responding.');
+    const imageBlob = await imgResp.blob();
+
+    const formData = new FormData();
+    formData.append('image', imageBlob, `${slug}.png`);
+    formData.append('count', '5');
+
+    const colorResp = await fetchWithTimeout('http://localhost:5002/extract', 6000, { method: 'POST', body: formData });
+    if (!colorResp.ok) throw new Error('Color Extractor microservice (port 5002) is not responding.');
+
+    const { colors } = await colorResp.json();
+    const theme = deriveTheme(colors);
+    document.getElementById('pokemonTheme').textContent = buildThemeCSS(theme);
+    document.body.classList.add('pk-themed');
+    btn.classList.add('active');
+    btn.textContent = '🎨 Reset Theme';
+  } catch (err) {
+    alert(`Could not apply theme: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    if (!document.body.classList.contains('pk-themed')) btn.textContent = '🎨 Theme';
+  }
+}
+
+document.getElementById('themeBtn').addEventListener('click', applyPokemonTheme);
 </script>
 </body>
 </html>
